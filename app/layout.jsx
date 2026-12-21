@@ -1,3 +1,4 @@
+import {readSite,ready} from './content'
 import './art.css'
 import './globals.css'
 import './transitions.css'
@@ -22,7 +23,8 @@ export const metadata = {
 
 export const dynamic = "force-dynamic"
 export default async function Layout({ children }) {
-  const data = defaults
+  let data = defaults
+  if(ready)try{data=(await readSite()).content}catch{console.warn("Portfolio unavailable, rendering bundled content")}
   return (
     <html lang="en">
       <head>

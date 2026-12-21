@@ -217,7 +217,7 @@ export function Footer(){
   return <footer className="relative overflow-hidden" id="contact">
     <div className="split">
       <div>
-        <h2 className="sr-only">Alan Joseph</h2>
+        <h2 className="sr-only">{c.resume.name}</h2>
         {f.signatureImage?<img className="footer-ink" src={f.signatureImage} alt=""/>:<SignatureMark className="footer-ink" decorative/>}
         <p className="footer-signoff serif">{f.signoff}</p>
         <div className="social flex flex-wrap">

@@ -1,0 +1,35 @@
+.studio{--pine:#162e26;--line:#d8ddd4;background:#f5f6f1;color:var(--pine);min-height:100svh;font:15px/1.5 Geist,Arial,sans-serif;letter-spacing:normal;text-align:left}
+.studio.gate{display:grid;place-items:center;padding:24px;background:linear-gradient(100deg,#102319fa,#14281999),url(/media/alan/hero-supplied-landscape.webp) center/cover}
+.studio form{width:min(420px,100%);background:#fafbf6;padding:clamp(24px,5vw,46px);border-radius:22px}
+.studio .stamp{font-size:12px;letter-spacing:.2em;font-weight:650;display:block;padding:12px 0 24px}
+.studio h1{font:italic clamp(40px,5vw,68px)/1.1 DaVinci,Georgia,serif;letter-spacing:-.03em}
+.studio p{color:#526058;margin:12px 0 26px;font-size:15px}
+.studio button,.studio .pick{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:10px;font:500 14px Geist,Arial;background:#e6ece3;cursor:pointer;white-space:nowrap}
+.studio button:disabled{opacity:.5;cursor:default}
+.studio button:hover:not(:disabled),.studio .pick:hover{background:#d3ebae;color:#142719}
+.studio button.primary{background:var(--pine);color:white;padding:13px 18px}
+.studio form button{width:100%;margin-top:16px}
+.studio label{display:block;font-weight:550;min-width:0}
+.studio :is(input,select,textarea):not([type=checkbox]){font:400 16px/1.5 Geist,Arial;width:100%;max-width:100%;display:block;margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:12px;background:white;color:var(--pine);resize:vertical}
+.studio :focus-visible{outline:2px solid #79ae60;outline-offset:2px}
+.studio.desk{display:grid;grid-template-columns:245px minmax(0,1fr)}
+.studio aside{position:sticky;top:0;height:100svh;background:var(--pine);color:#f6faed;padding:22px;overflow:auto}
+.studio aside button{background:transparent;width:100%;justify-content:flex-start}
+.studio nav{display:grid;gap:2px;margin-bottom:22px}
+.studio nav [aria-current=true]{background:#d6f0aa;color:var(--pine)}
+.studio header,.studio .row,.studio .toggle{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.studio header{position:sticky;top:0;z-index:3;background:#fafbf6;border-bottom:1px solid var(--line);padding:16px 4%;font-size:14px}
+.studio header a{margin-right:auto}
+.studio .sheet{max-width:840px;padding:40px 5% 100px;margin:auto}
+.studio .stack{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.studio .toggle,.studio details,.studio .asset{padding:16px;background:white;border-radius:14px;border:1px solid var(--line)}
+.studio summary{cursor:pointer;font-weight:550;overflow-wrap:anywhere}
+.studio .inside{padding-top:16px}
+.studio .inside>.row{justify-content:flex-start;margin-bottom:18px}
+.studio .remove{color:#9d382c;background:#fcf1eb}
+.studio input[type=checkbox]{width:21px;height:21px;accent-color:var(--pine)}
+.studio .asset img{width:100%;height:160px;object-fit:contain;background:#c8d0c2;border-radius:8px;margin-bottom:12px}
+.studio .pick{position:relative;margin-top:10px;overflow:hidden}
+.studio .pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.studio [role=status]:not(:empty){background:#e2f1ca;color:#17321c;padding:14px;border-radius:10px;position:sticky;top:83px;z-index:2;margin-bottom:18px}
+@media(max-width:760px){.studio.desk{display:block}.studio aside{position:static;height:auto;padding:10px 16px}.studio aside .stamp{display:inline-block;padding:8px}.studio aside>button{float:right;width:auto}.studio nav{display:flex;overflow:auto;margin:6px 0}.studio header{gap:5px;flex-wrap:wrap;font-size:12px}.studio header button,.studio header button.primary{padding:10px;font-size:12px}.studio .sheet{padding-top:24px}.studio .row{flex-wrap:wrap}.studio details{padding:11px}}

@@ -88,10 +88,10 @@ const resumeSections = [
 ]
 const catalog = [...new Map([...features,...projects,...photos,filmyScape,...wall].map(item=>[item.id,item])).values()].map(item=>({...item,src:item.src||'',logo:item.id==='incial'?'/media/brands/incial.png':item.id==='filmy-scape'?'/media/brands/filmy-scape.png':'',visible:true}))
 export const defaults = {
- pages:{home:true,play:true,resume:true,constellation:true,contours:true,film:true},
+ pages:{home:true,play:true,resume:true},
  sections:{hero:true,story:true,selectedWork:true,expertise:true,lab:true,beyond:true,faq:true,footer:true,footerArt:true,contact:true,cvBadge:true},
  navigation:{brandImage:'/media/icons/aj.svg',contactLabel:'Let’s Talk',contactHeading:'Let’s make\nsomething happen.',email:'alanjosephv29@gmail.com',linkedin:'https://www.linkedin.com/in/alanjosephoffl',github:'https://github.com/a1anjo',resumePdf:'/Alan-Joseph-Resume.pdf',links:[{label:'Work',url:'/#selected-work',section:'selectedWork'},{label:'About',url:'/#about',section:'story'},{label:'Lab',url:'/#lab',section:'lab'},{label:'Play',url:'/play/',page:'play'},{label:'Résumé',url:'/resume/',page:'resume'}]},
- hero:{accessibleTitle:'Alan Joseph — Product & growth',signatureImage:'',position:'Product, growth & operations.',role:'Co-founder & CMO, Incial.',heading:'From idea\nto launch.',context:'Built business software and launched brands with a 30-member team across 70+ client engagements.',portrait:'/media/alan/0.webp',portraitAlt:'Alan Joseph running the Kochi Navy Half Marathon',portraitCaption:'Alan Joseph · Kochi, India',storyLink:'My story'},
+ hero:{accessibleTitle:'Alan Joseph — Product & growth',signatureImage:'',position:'Product, growth & operations.',role:'Co-founder & CMO, Incial.',heading:'Code, cinema,\ncreativity',accent:'& a little bit of everything.',context:'Built business software and launched brands with a 30-member team across 70+ client engagements.',portrait:'/media/alan/hero-supplied-landscape.webp',portraitAlt:'Alan Joseph smiling in a patterned white shirt in a garden',portraitCaption:'Alan Joseph · Kochi, India',storyLink:'My story'},
  story:{title:'My Story',paragraphs:story},
  selectedWork:{title:'Selected work.',caseLabel:'View case study',slides:slides.map(s=>({...s,visible:true}))},
  expertise:{eyebrow:'What I do',title:'My\nexpertise',cards:skills.map(([first,second,copy])=>({first,second,copy,image:''}))},

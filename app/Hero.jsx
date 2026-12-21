@@ -26,16 +26,16 @@ export default function Hero(){
   return <section ref={root} id="home" className="portrait-opening" aria-labelledby="portrait-intro">
     <div className="portrait-atmosphere" aria-hidden="true"/>
     <div className="portrait-opening-image" aria-hidden="false">
-      <img src="/media/alan/hero-supplied-landscape.webp" alt="Alan Joseph smiling in a patterned white shirt in a garden" fetchPriority="high"/>
+      <img src={h.portrait} alt={h.portraitAlt} fetchPriority="high"/>
     </div>
     <div className="portrait-opening-shade" aria-hidden="true"/>
     <div className="portrait-intro">
       <p>{h.role}</p>
-      <h1 id="portrait-intro">Code, cinema,<br/>creativity <em>&amp; a little bit of everything.</em></h1>
+      <h1 id="portrait-intro">{h.heading.split('\n').map((line,i)=><span key={i}>{i>0&&<> <br/></>}{line}</span>)} <em>{h.accent}</em></h1>
     </div>
-    <div className="portrait-opening-ink"><SignatureMark/></div>
+    <div className="portrait-opening-ink">{h.signatureImage?<img style={{width:"100%",aspectRatio:"4/1",objectFit:"contain"}} src={h.signatureImage} alt="Signature"/>:<SignatureMark/>}</div>
     <div className="portrait-opening-bottom">
-      {sections.story&&<a href="#about" className="portrait-story-link">My story <span aria-hidden="true">↓</span></a>}
+      {sections.story&&<a href="#about" className="portrait-story-link">{h.storyLink} <span aria-hidden="true">↓</span></a>}
     </div>
   </section>
 }
