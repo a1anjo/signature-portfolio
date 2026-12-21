@@ -12,7 +12,7 @@ const description = 'Selected products, campaigns and experience from Alan Josep
 const image = {url:'/share.png',width:1200,height:630,alt:'Alan Joseph • Product & growth'}
 
 export const metadata = {
-  metadataBase: new URL(process.env.SITE_ORIGIN || 'https://alan-joseph-portrait-edition.esteemedhero8.chatgpt.site'),
+  metadataBase: new URL(process.env.SITE_ORIGIN || (process.env.VERCEL_PROJECT_PRODUCTION_URL && 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL) || 'https://alan-joseph-portrait-edition.esteemedhero8.chatgpt.site'),
   title, description,
   openGraph: {type:'website', siteName:'Alan Joseph', title, description, images:[image]},
   twitter: {card:'summary_large_image', title, description, images:[image]},
@@ -33,3 +33,4 @@ export default async function Layout({ children }) {
     </html>
   )
 }
+
