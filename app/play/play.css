@@ -1,0 +1,24 @@
+.gallery-stage{cursor:grab;touch-action:none;overscroll-behavior:none;user-select:none;overflow:clip;outline-offset:-4px}
+.gallery-track{position:absolute;inset:0;visibility:hidden;will-change:transform}
+.wall-tile{position:absolute;width:var(--tile);height:var(--tile);border-radius:28px;background:#f7f7f7;overflow:hidden;touch-action:none;transition:scale .38s var(--ease);outline-offset:4px}
+.wall-tile img{width:100%;height:100%;object-fit:cover;pointer-events:none;animation:arrive .48s var(--ease) both}
+.wall-tile::after{position:absolute;content:'';inset:0;border-radius:inherit;border:1px solid #00000007;pointer-events:none}
+@keyframes arrive{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1.002)}}
+@media(hover:hover){.gallery-stage:not(.dragging) .wall-tile:hover{scale:1.027}}
+.dragging,.dragging button{cursor:grabbing}
+.mixbar{bottom:calc(28px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--paper);z-index:12;padding:6px 16px;border-radius:999px;gap:18px}
+.mixbar button:not(.swatch){height:41px;min-width:44px;line-height:21px;font-size:16px;transition:opacity .3s}
+.mixbar button[aria-pressed=false]{opacity:.42}
+.mixbar button:hover{opacity:1}
+.swatch{width:42px;height:42px;display:grid;grid-template-columns:1fr 1fr;transition:transform .42s var(--ease)}
+.swatch span{background:url('/media/icons/mix.png') no-repeat;background-size:42px 42px;image-rendering:pixelated;transition:transform .42s var(--ease)}
+.swatch span:nth-child(2){background-position:right top}
+.swatch span:nth-child(3){background-position:left bottom}
+.swatch span:nth-child(4){background-position:right bottom}
+.swatch:hover{transform:scale(1.04)}
+.sort span:nth-child(1){transform:translate(-1px,-1px) rotate(90deg)}
+.sort span:nth-child(2){transform:translate(1px,-1px) rotate(-90deg)}
+.sort span:nth-child(3){transform:translate(-1px,1px) rotate(-90deg)}
+.sort span:nth-child(4){transform:translate(1px,1px) rotate(90deg)}
+@media(max-width:899px){.mixbar{gap:14px;bottom:calc(20px + env(safe-area-inset-bottom))}}
+.wall-tile img[src$="/10.webp"]{height:122%;max-height:none;object-position:top;transform-origin:top}

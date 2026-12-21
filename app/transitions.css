@@ -1,0 +1,14 @@
+/* A restrained crossfade on document navigation. Dialogs retain their native
+   backdrops, with a small entry fade rather than a large coloured wipe. */
+.page-wash{display:none!important}
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:site-fade-out .18s ease-out both;mix-blend-mode:normal}
+  ::view-transition-new(root){animation:site-fade-in .24s ease-out both;mix-blend-mode:normal}
+  @keyframes site-fade-out{to{opacity:0}}
+  @keyframes site-fade-in{from{opacity:0}to{opacity:1}}
+  .signature-edition .dialog-body{animation:dialog-soft-in .22s ease-out both}
+  @keyframes dialog-soft-in{from{opacity:.25;transform:translateY(6px) scale(.99)}to{opacity:1;transform:none}}
+  .signature-edition .modal::backdrop{animation:dialog-backdrop .18s ease-out both}
+  @keyframes dialog-backdrop{from{opacity:0}to{opacity:1}}
+}

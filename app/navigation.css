@@ -1,0 +1,127 @@
+/* Fixed navigation and reading progress */
+.read-progress{
+  position:fixed;inset:0 0 auto;z-index:46;height:3px;pointer-events:none;
+  transform:scaleX(0);transform-origin:left;background:var(--violet)
+}
+.site-header{transition:transform .36s var(--ease)}
+.site-header[data-away]:not(:has(:focus-visible,[aria-expanded=true])){transform:translateY(-112%)}
+.desktop-links{display:flex;align-items:center;gap:clamp(20px,2vw,28px);padding-left:clamp(30px,3.65vw,51px)}
+.desktop-links a{display:grid;align-items:center;height:48px;position:relative}
+.desktop-links a::after,.sheet-links a::after{
+  content:'';background:var(--violet);position:absolute;bottom:5px;left:calc(50% - 2.5px);
+  width:5px;height:5px;transform:scale(0);transition:transform .26s var(--ease)
+}
+.desktop-links [aria-current]::after,.sheet-links [aria-current]::after{transform:scale(1)}
+.roll-label{display:block;height:1.375em;overflow:hidden;line-height:1.375}
+.roll-label span{display:block;transition:transform .35s var(--ease)}
+.roll-label span+span{color:#7600e2}
+.desktop-links a:is(:hover,:focus-visible) .roll-label span{transform:translateY(-100%)}
+@media(max-width:899px){
+  .desktop-links{display:none}
+  .toggle{display:grid;place-items:center;margin-left:5px;width:44px;height:44px}
+}
+@media(min-width:900px) and (max-width:1000px){
+  .menu{padding-right:21px}
+  .desktop-links{gap:17px;padding-left:26px}
+  .pill-link.book{margin-right:0}
+}
+
+/* Use the top layer so the menu is independent of pinned sections and Play. */
+.nav-dialog{
+  border:0;padding:0;margin:auto;overscroll-behavior:contain;color:#100b17;
+  max-width:none;max-height:none
+}
+.nav-dialog::backdrop{background:#11062560;backdrop-filter:blur(12px)}
+.sheet-body{position:relative;isolation:isolate}
+.sheet-close{
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  position:absolute;top:16px;right:16px;z-index:1;background:#101010;color:white;
+  transition:transform .3s var(--ease)
+}
+.sheet-close:hover{transform:rotate(90deg)}
+.menu-sheet{
+  width:100%;height:100dvh;background:var(--violet);color:white;
+  animation:menu-in .42s var(--ease) both
+}
+.menu-sheet::backdrop{background:#d6baff;backdrop-filter:none}
+.menu-sheet .sheet-body{
+  --gutter:max(6.1vw,22px);
+  display:grid;grid-template-rows:auto 1fr auto;min-height:100%;row-gap:24px;
+  padding:max(18px,env(safe-area-inset-top)) var(--gutter) max(24px,env(safe-area-inset-bottom))
+}
+.sheet-home{width:54px;height:48px;display:grid;place-items:center}
+.sheet-home img{filter:brightness(0) invert(1)}
+.menu-sheet .sheet-close{top:max(20px,env(safe-area-inset-top));right:var(--gutter);background:white;color:#100919}
+.sheet-links{align-self:center;display:flex;flex-direction:column;align-items:flex-start}
+.sheet-links a{
+  position:relative;display:block;font-size:clamp(3rem,min(18vw,10.25dvh),7.25rem);
+  font-weight:570;line-height:1.12;letter-spacing:-.065em;
+  animation:link-in .48s var(--ease) calc(.09s + var(--order)*.04s) backwards
+}
+.sheet-links a::after{width:.145em;height:.145em;background:#fff;left:calc(100% + .2em);bottom:.38em}
+.sheet-links a:active{color:#ebdfff}
+.menu-sheet :focus-visible{outline-color:white}
+.sheet-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #ffffff57;padding-top:22px}
+.sheet-bottom>a{padding-block:10px}
+.sheet-bottom .pill-link{--pad:17px;gap:6px}
+@media(orientation:landscape) and (max-height:560px){
+  .menu-sheet .sheet-body{padding-block:12px;row-gap:12px}
+  .menu-sheet .sheet-close{top:14px}
+  .sheet-links{display:grid;grid-template-columns:1fr 1fr;justify-items:start;column-gap:8vw}
+  .sheet-links a{font-size:clamp(2.25rem,11dvh,3.4rem)}
+  .sheet-bottom{padding-top:12px}
+}
+@keyframes menu-in{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes link-in{from{opacity:0;transform:translateY(.32em)}}
+
+/* The contact panel borrows the skyline from the globe transition. */
+.contact-sheet{
+  width:min(28rem,calc(100vw - 28px));max-height:92dvh;border-radius:26px;
+  background:#fff;animation:open .33s var(--ease)
+}
+.contact-content{padding:clamp(70px,10svh,100px) clamp(19px,5vw,32px) 18px}
+.contact-content::before{
+  content:'';position:absolute;inset:0 0 auto;height:clamp(60px,9svh,84px);z-index:-1;
+  background:var(--violet) url('/media/art/seam.png') center bottom/auto 100% no-repeat
+}
+.contact-content h2{font-size:clamp(2.35rem,min(11.5vw,6.7svh),3.25rem);line-height:1.03;letter-spacing:-.034em}
+.copy-email{margin:24px 0 16px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.copy-email input{font:inherit;font-size:1rem;letter-spacing:-.035em;background:transparent;min-width:0;width:100%;flex:1 0 12rem}
+.copy-email button{background:#f1e8ff;color:#6300cb;min-width:6.6rem;min-height:42px;border-radius:99px;padding:0 14px;font-weight:520;font-size:.9rem}
+.copy-email button:is(:hover,[data-copied]){background:#7100d9;color:white}
+.copy-email button span{display:block;animation:link-in .23s var(--ease)}
+.contact-actions a{border-top:1px solid #ebe8ee;display:flex;align-items:center;gap:12px;padding:15px 2px;font-weight:500;letter-spacing:-.025em}
+.contact-actions a:hover{color:var(--violet)}
+.contact-actions span{margin-left:auto;font-size:1.2rem;line-height:1}
+.contact-actions img,.contact-actions svg{width:18px;height:18px;color:#656565}
+@media(max-width:380px){
+  .copy-email{margin-block:16px;gap:10px}
+  .contact-actions a{padding-block:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .menu-sheet,.contact-sheet,.sheet-links a,.copy-email button span{animation:none}
+  .sheet-close:hover{transform:none}
+}
+
+.missing-scene{
+  min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:100px 6vw 72px;background:#fff url('/media/skies/1440-default.png') center/100% 100% no-repeat
+}
+.missing-scene p{display:flex;align-items:center;gap:10px;font-weight:550;color:#7500dd}
+.missing-scene h1{font-size:clamp(2.15rem,min(10vw,11svh),8rem);text-align:center;line-height:1.07;letter-spacing:-.04em;margin:22px 0 36px}
+@media(max-width:640px){.missing-scene{background-image:url('/media/skies/390-default.png')}}
+@media(max-height:560px){.missing-scene{background-size:100% 112%;padding-block:95px 76px}}
+
+/* One clear contact action; keep the existing compact navigation and brand. */
+.nav-contact{
+  pointer-events:auto;display:inline-grid;place-items:center;
+  min-height:48px;padding:0 24px;border-radius:99px;background:#4118e3;color:#fff;
+  font-size:1rem;font-weight:550;white-space:nowrap;
+  transition:background .25s var(--ease),transform .25s var(--ease)
+}
+.nav-contact:hover{background:#3010c3}
+.nav-contact:active{transform:scale(.96)}
+.menu-sheet .nav-contact{background:#fff;color:#4118e3}
+.menu-sheet .nav-contact:hover{background:#f0e7ff}
+@media(max-width:899px){.nav-contact{min-height:44px;padding:0 19px}}
+@media(max-width:345px){.nav-contact{padding:0 14px}}

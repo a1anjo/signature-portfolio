@@ -1,0 +1,75 @@
+/* Keep repeated taps on the logo from selecting the nearby navigation. */
+.brand { position: relative; user-select: none; -webkit-user-select: none; touch-action: manipulation }
+.brand::before { position: absolute; content: ''; inset: 0 -9px }
+.brand img { pointer-events: none }
+
+.bat-signal {
+  --diameter: min(88vw, 78dvh, 700px);
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  pointer-events: none;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at center, #20103762, #140a2b97);
+  backdrop-filter: blur(5px);
+  animation: signal-light 2.85s ease both;
+}
+.signal-beam {
+  position: absolute;
+  inset: 0;
+  filter: blur(11px);
+}
+.signal-beam::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(137deg, #f8f1ffbd, #dfcaff44 30%, #f0e3ff94 54%);
+  clip-path: polygon(var(--source),
+    calc(50% + .23 * var(--diameter)) calc(50% - .22 * var(--diameter)),
+    calc(50% - .29 * var(--diameter)) calc(50% + .2 * var(--diameter)));
+}
+.signal-spot {
+  position: relative;
+  width: var(--diameter);
+  aspect-ratio: 1.56;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(ellipse closest-side, #fff, #f8f3fffa 60%, #e7d8fff0 88%, #dfcaff8a 96%, transparent);
+  box-shadow: 0 0 7vmin 1vmin #ceb1ff66, 0 0 22vmin 5vmin #9000ff30;
+  transform: rotate(-8deg);
+}
+.signal-spot svg {
+  width: 78%;
+  fill: #241735;
+  filter: blur(1px) drop-shadow(0 0 6px #2c164d52);
+}
+@media (orientation: portrait) {
+  .signal-beam::before {
+    clip-path: polygon(var(--source),
+      calc(50% + .37 * var(--diameter)) calc(50% - .16 * var(--diameter)),
+      calc(50% - .37 * var(--diameter)) calc(50% + .16 * var(--diameter)));
+  }
+}
+@keyframes signal-light {
+  0%, 100% { opacity: 0 }
+  13%, 68% { opacity: 1 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .signal-spot { animation: signal-focus 2.85s both }
+  @keyframes signal-focus {
+    0% { transform: translate(-5%, -5%) rotate(-13deg) scale(.78); opacity: 0 }
+    16% { transform: rotate(-8deg) scale(.99); opacity: 1 }
+    100% { transform: translate(1%, -1%) rotate(-6deg) scale(1.045) }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bat-signal { animation: signal-still 2s linear both !important }
+  @keyframes signal-still { from, to { opacity: 1 } }
+}
+@media (forced-colors: active) {
+  .signal-spot { background: Canvas; outline: 1px solid CanvasText }
+  .signal-spot svg { fill: CanvasText }
+}

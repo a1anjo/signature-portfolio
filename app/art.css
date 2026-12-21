@@ -1,0 +1,76 @@
+.print{container-type:size;position:relative;width:100%;height:100%;display:grid;place-items:center;background:var(--field);color:var(--color);isolation:isolate;overflow:hidden;pointer-events:none;user-select:none}
+.mark,.fun-type{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1;width:100%;height:100%;gap:5cqh}
+.mark svg{width:min(41cqw,41cqh);transition:transform .55s var(--ease)}
+.mark b{font-size:var(--size);letter-spacing:-.062em;font-weight:600;transition:transform .55s var(--ease)}
+.flora b,.arch b,.ribbon b{font:italic 400 calc(1.15 * var(--size))/.95 DaVinci,Georgia,serif;letter-spacing:-.02em}
+.flora .mark{background:radial-gradient(ellipse at bottom left,#ffb46070,transparent 68%)}
+.bolt b{font-size:9.4cqw;letter-spacing:.03em}
+.bolt .mark{transform:rotate(-6deg)}
+.flower .mark{background:radial-gradient(circle at 50% 75%,#fff1,transparent 90%)}
+.arch .mark{background:repeating-linear-gradient(90deg,transparent 0 1.5cqw,#fff1 1.5cqw 2cqw)}
+.orb .mark:before,.boxes .mark:before{content:"";position:absolute;inset:0;mask-image:radial-gradient(circle,transparent 20%,black 83%);background:radial-gradient(currentColor .3cqw,transparent .4cqw) 0 0/3cqw 3cqw;opacity:.5}
+.rise .mark{background:linear-gradient(17deg,#b7ff5c20,transparent)}
+.word b{letter-spacing:-.085em;transform:translateX(-.035em)}
+.wall-tile:hover .mark svg{transform:rotate(12deg) scale(1.09)}
+.wall-tile:hover .word b{transform:scale(1.08)}
+.wall-tile .print{animation:arrive .5s var(--ease)}
+/* Brand marks use their transparent alpha, with no artificial background tile. */
+.print.brand-art{background:transparent;--logo-ink-filter:none}
+.print.brand-art--filmy-scape{--logo-ink-filter:invert(1)}
+.print.brand-art img{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:80%;height:76%;max-width:none;max-height:none;
+  object-fit:contain;pointer-events:none;animation:none;filter:var(--logo-ink-filter);
+}
+/* Current portfolio placements are on light sections. These selectors also
+   allow a dark section to use the matching reversed logo if one is introduced. */
+[data-brand-surface="dark"] .print.brand-art--incial{--logo-ink-filter:invert(1)}
+[data-brand-surface="dark"] .print.brand-art--filmy-scape{--logo-ink-filter:none}
+.artwork.illustration:has(.brand-art){background:transparent}
+.signature-edition .kinetic-art:has(.kinetic-art-current .brand-art,.kinetic-art-in .brand-art){background:transparent;outline-color:transparent}
+.workhub{background:#8c26ff url(/media/art/studio.png) center/cover;image-rendering:pixelated}
+.hub-panel,.wealth,.fun-type{transition:transform .65s var(--ease)}
+.wall-tile:hover :is(.hub-panel,.wealth,.fun-type){transform:scale(1.04)}
+.hub-panel{width:82%;padding:3.4cqw 4cqw;border-radius:2.8cqw;background:#fffe;color:#1c1932;box-shadow:0 3cqw 6cqw #34007335,0 0 0 .25cqw white;image-rendering:auto}
+.hub-top,.hub-top b,.hub-content,.hub-content li{display:flex;align-items:center;justify-content:space-between}
+.hub-top{border-bottom:.14cqw solid #1614361a;padding-bottom:1.8cqw;font-size:2.2cqw;color:#62616f}
+.hub-top b{font-size:3.4cqw;letter-spacing:-.05em;gap:1cqw;color:#121229}
+.hub-top i{width:3.6cqw;height:3.6cqw;border-radius:1cqw;background:repeating-linear-gradient(120deg,#6c31ff 0 25%,#af9aff 25% 38%)}
+.hub-content{padding-top:2.4cqw;text-align:left;line-height:1}
+.hub-content small{font-size:2.3cqw}
+.hub-content strong{display:block;font-size:10.6cqw;font-weight:550;letter-spacing:-.075em;margin:1cqw 0 2cqw}
+.hub-content span{font-size:2.2cqw;color:#5c30db;background:#713aff10;padding:.6cqw 1.2cqw;border-radius:1cqw}
+.hub-content ul{display:grid;gap:1.4cqw;width:41%}
+.hub-content li{font-size:2.25cqw;justify-content:flex-start;gap:1.3cqw}
+.hub-content i{width:1.3cqw;height:1.3cqw;border-radius:50%}
+.funfee{background:#ffb2c3;color:#561b9a}
+.fun-type{gap:3cqh;transform:rotate(-4deg)}
+.fun-type strong{font-size:21cqw;font-weight:850;letter-spacing:-.09em;line-height:.91;color:#fffbdd;text-shadow:.35cqw .5cqw 0 #572094, .75cqw 1.1cqw 0 #572094;-webkit-text-stroke:.39cqw #572094}
+.fun-type b{font-size:6cqw;letter-spacing:-.08em;font-weight:850}
+.fun-type small{font-size:3.8cqw;letter-spacing:-.035em;font-weight:600}
+.festival-sun,.festival-star{position:absolute;color:#ff4d16;width:45%;top:-26%;left:-10%}
+.festival-star{color:#ffe843;left:75%;top:50%;width:35%}
+.livelong{color:#d3ffc9;background:radial-gradient(120% 120% at 0% 0%,#1a5a3a,transparent 75%),#071e16}
+.wealth{width:79%;height:76%;display:flex;flex-direction:column;justify-content:space-between}
+.wealth b{font-size:4.2cqw;text-align:left;font-weight:500;letter-spacing:-.055em;line-height:1.15}
+.wealth em{font:italic 400 1.15em/1 DaVinci,Georgia,serif}
+.columns{height:68%;display:flex;justify-content:space-between;align-items:flex-end;gap:2cqw;background:linear-gradient(#d7ffe02b .13cqw,transparent .13cqw) 0 bottom/100% 33.33%;border-bottom:.2cqw solid #ffffff50}
+.columns div{width:49%;height:100%;border-radius:1.6cqw 1.6cqw 0 0;text-align:left;color:#0b422b;padding:1.2cqw 2cqw;font-size:4.1cqw;line-height:1.04;letter-spacing:-.05em;font-weight:550;background:linear-gradient(#c3ff80,#9af55b89)}
+.columns div:first-child{height:36%;background:linear-gradient(#82d5b4,#44986580)}
+.scale{text-align:left;font-size:2.25cqw;display:grid;grid-template-columns:1fr 1fr;gap:2cqw}
+@container (aspect-ratio < 1.25) {
+ .hub-panel{padding:6cqw 4cqw;width:85%;border-radius:4cqw}
+ .hub-top{padding-bottom:4cqw;font-size:3cqw}
+ .hub-top b{font-size:5cqw}
+ .hub-content{display:grid;text-align:center;justify-content:center;gap:5cqw}
+ .hub-content strong{font-size:15cqw}
+ .hub-content small,.hub-content span{font-size:3cqw}
+ .hub-content ul{width:100%;grid-template-columns:1fr 1.3fr;gap:2.5cqw 4cqw}
+ .hub-content li{font-size:2.8cqw}
+ .fun-type b,.wealth b{font-size:7.5cqw}
+ .fun-type small{font-size:5.5cqw}
+ .festival-sun{width:65%;top:-17%}
+ .festival-star{left:55%;top:65%;width:57%}
+ .columns div{font-size:6cqw;padding:2.4cqw}
+ .scale{font-size:3.3cqw}
+}
