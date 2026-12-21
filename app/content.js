@@ -1,6 +1,6 @@
 import {defaults} from './cms-data'
-export const origin=process.env.NEXT_PUBLIC_SUPABASE_URL || ''
-export const key=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || ''
+export const origin=process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://khvriihxseshnqlrfnte.supabase.co'
+export const key=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_CK2D1nI-6JQHRaR9jfTIFg_dC43BDLV'
 export const ready=!!(origin&&key)
 export async function request(path,{token,body,upload,method,signal}={}){
  if(!ready)throw Error('Supabase is not connected.')
