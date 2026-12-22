@@ -226,8 +226,8 @@ body.signature-edition{
  .signature-edition .signature-lead{margin-top:35px}
 }
 
-/* Original read-through story — large type on the right, italic chapter
-   heading on the left, with a calm continuous indigo fill. */
+/* My Story: roomy editorial layout on desktop; natural reading flow on
+   smaller and shorter screens, without a full-screen scroll spacer. */
 .signature-edition .statement{background:#f7f8ff;color:var(--ink);--waiting:#868bb1}
 .signature-edition .reading-page{
  display:grid;grid-template-columns:minmax(145px,1fr) minmax(0,3.65fr);column-gap:clamp(40px,6.6vw,110px);
@@ -239,11 +239,13 @@ body.signature-edition{
  text-transform:none;padding-top:0;border-top:0;align-self:center;color:var(--primary)
 }
 .signature-edition .story-copy{
- font-size:clamp(1.7rem,min(4.7vw,8svh),5.85rem);max-width:19em;font-weight:525;letter-spacing:-.054em;line-height:1.16;text-wrap:pretty;color:var(--ink);
+ font-size:clamp(1.7rem,min(4.35vw,7.6svh),5.5rem);
+ max-width:100%;min-width:0;font-weight:525;letter-spacing:-.045em;line-height:1.16;
+ text-align:justify;text-align-last:left;text-justify:inter-word;text-wrap:wrap;color:var(--ink)
 }
 .signature-edition .story-copy p{display:inline;margin:0}
 .signature-edition .story-copy p+p::before{content:' '}
-.signature-edition .reading-page [data-word]{display:inline-block;transform:none}
+.signature-edition .reading-page [data-word]{display:inline-block;transform:none;max-width:100%;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:no-preference) and (forced-colors:none){
  .signature-edition .statement::after{content:"";display:block;height:125svh}
  .signature-edition .statement .reading-page{position:sticky;top:0}
@@ -254,20 +256,42 @@ body.signature-edition{
    background-clip:text;-webkit-background-clip:text;color:transparent
  }
 }
-@media(max-width:899px){
- .signature-edition .reading-page{display:flex;flex-direction:column;align-items:start;justify-content:center;gap:clamp(24px,4.3vh,40px);padding:90px 6vw 45px}
- .signature-edition .reading-page h2{font-size:clamp(2.1rem,6.6vw,3.5rem);align-self:start;padding:0;border-top:0;border-bottom:0;min-width:34%}
- .signature-edition .story-copy{font-size:clamp(1.5rem,min(7.4vw,6svh),4.2rem);max-width:100%;line-height:1.2}
- .signature-edition .statement::after{height:106svh}
-}
-@media(max-height:580px) and (orientation:landscape){
- .signature-edition .reading-page{display:grid;grid-template-columns:1fr 3.65fr;gap:4vw;padding:73px 6vw 23px}
- .signature-edition .story-copy{font-size:clamp(1.15rem,min(3.7vw,6.5svh),3.2rem)}
- .signature-edition .reading-page h2{font-size:clamp(1.8rem,3.6vw,3.25rem)}
-}
 @media(prefers-reduced-motion:reduce),(forced-colors:active),(scripting:none){
  .signature-edition .statement::after{display:none;content:none}
  .signature-edition .statement .reading-page{position:relative;min-height:0;padding-block:80px}
+}
+/* The animation follows the text through the viewport instead of pinning it.
+   This also lets longer CMS stories grow without clipping or empty screens. */
+@media(max-width:1023px),(max-height:640px) and (orientation:landscape){
+ .signature-edition .statement{--waiting:#666e99}
+ .signature-edition .statement::after{display:none;content:none}
+ .signature-edition .statement .reading-page{
+   position:relative;top:auto;min-height:0;display:flex;flex-direction:column;
+   align-items:start;justify-content:start;gap:clamp(20px,3vw,32px);
+   padding:clamp(76px,9vw,104px) max(6vw,20px) clamp(60px,8vw,92px)
+ }
+ .signature-edition .reading-page h2{
+   font-size:clamp(2.15rem,6vw,3.5rem);align-self:start;padding:0;
+   border:0;min-width:0
+ }
+ .signature-edition .story-copy{
+   max-width:23em;font-size:clamp(1.75rem,4.9vw,3.25rem);
+   line-height:1.22;letter-spacing:-.035em;
+   text-align:left;text-justify:auto;text-wrap:pretty
+ }
+}
+@media(max-width:600px){
+ .signature-edition .statement .reading-page{gap:20px;padding:76px max(6vw,20px) 64px}
+ .signature-edition .reading-page h2{font-size:clamp(2.15rem,9.6vw,3.15rem)}
+ .signature-edition .story-copy{max-width:100%;font-size:clamp(1.5rem,7vw,2.25rem);line-height:1.23}
+}
+@media(min-width:640px) and (max-height:640px) and (orientation:landscape){
+ .signature-edition .statement .reading-page{
+   display:grid;grid-template-columns:minmax(125px,1fr) minmax(0,3.65fr);
+   align-items:start;gap:clamp(24px,4vw,60px);padding:76px 6vw 56px
+ }
+ .signature-edition .reading-page h2{font-size:clamp(2rem,3.7vw,3.25rem)}
+ .signature-edition .story-copy{font-size:clamp(1.35rem,3.7vw,3.25rem);line-height:1.2;max-width:25em}
 }
 
 /* Restore the edition's original italic section titles, not serif body copy. */
@@ -334,13 +358,5 @@ body.signature-edition{
  .signature-edition .signature-hero-role{margin-bottom:10px}
  .signature-edition .signature-hero-context{margin-top:12px;font-size:.95rem;line-height:1.4}
 }
-.signature-edition .story-copy{
- text-align:justify;text-align-last:left;text-justify:inter-word;text-wrap:wrap;
- max-width:100%;letter-spacing:-.045em;
- font-size:clamp(1.7rem,min(4.35vw,7.6svh),5.5rem);
-}
-@media(max-width:899px){.signature-edition .story-copy{font-size:clamp(1.5rem,min(6.2vw,6svh),4rem);line-height:1.22}}
-@media(max-width:600px){.signature-edition .story-copy{font-size:clamp(1.375rem,6vw,2.1rem);line-height:1.29;letter-spacing:-.035em}}
-@media(max-height:580px) and (orientation:landscape){.signature-edition .story-copy{font-size:clamp(1.1rem,min(3.6vw,6.4svh),3rem);line-height:1.18}}
 .signature-edition .cms-footer-art{display:block;width:100%;max-height:420px;object-fit:cover;margin-top:40px}
 .signature-edition .signature-heading img.ink-signature{max-height:32svh;object-fit:contain}
