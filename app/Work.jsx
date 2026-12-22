@@ -23,19 +23,23 @@ function useReadingHighlight(section) {
     const words = Array.from(copy.querySelectorAll('[data-word]'))
     const staticText = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)')
     let frame = 0, length = 0, em = 0, distance = 0, viewport = 0
-    let positions = [], cursor = null, lastTime = 0
+    let positions = [], cursor = null, lastTime = 0, pinned = false
     function paint(now) {
       frame = 0
       if (staticText.matches || !length) return
-      const top = track.getBoundingClientRect().top
-      const lead = viewport * .45
-      const progress = Math.min(1, Math.max(0, (lead - top) / (distance + lead)))
+      const box = track.getBoundingClientRect()
+      // On compact layouts, read through the naturally scrolling copy.
+      // The final word fills by the time the last line reaches mid-screen.
+      const lead = viewport * (pinned ? .45 : .88)
+      const top = pinned ? box.top : copy.getBoundingClientRect().top
+      const range = pinned ? distance + lead : copy.offsetHeight + viewport * .48
+      const progress = Math.min(1, Math.max(0, (lead - top) / Math.max(1, range)))
       const radius = em * 1.75
       // Smooth the jumps from a notched mouse wheel without changing native scroll.
       const target = (length + 2 * radius) * progress - radius
       const dt = Math.min(32, now - lastTime)
       lastTime = now
-      if (cursor === null || Math.abs(target - cursor) < .4 || top > viewport || top < -distance - viewport) {
+      if (cursor === null || Math.abs(target - cursor) < .4 || box.top > viewport || box.bottom < 0) {
         cursor = target
       } else {
         cursor += (target - cursor) * (1 - Math.exp(-dt / 80))
@@ -61,8 +65,9 @@ function useReadingHighlight(section) {
         return
       }
       em = parseFloat(getComputedStyle(copy).fontSize)
-      viewport = page.offsetHeight
-      distance = Math.max(1, track.offsetHeight - viewport)
+      pinned = getComputedStyle(page).position === 'sticky'
+      viewport = window.innerHeight
+      distance = Math.max(1, track.offsetHeight - page.offsetHeight)
       cursor = null
       length = 0
       positions = words.map(el => {
@@ -79,6 +84,7 @@ function useReadingHighlight(section) {
     observer.observe(copy)
     document.fonts.addEventListener('loadingdone', measure)
     window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', measure, { passive: true })
     staticText.addEventListener('change', measure)
     measure()
     return () => {
@@ -87,6 +93,7 @@ function useReadingHighlight(section) {
       staticText.removeEventListener('change', measure)
       document.fonts.removeEventListener('loadingdone', measure)
       window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', measure)
     }
   }, [section])
 }
