@@ -18,17 +18,17 @@ function validate(doc){
  walk(doc)
 }
 export default function Studio(){
- const [token,auth]=useState(''),[email,mail]=useState(''),[busy,lock]=useState(false),[message,warn]=useState(''),[active,select]=useState('hero')
+ const [token,auth]=useState(''),[busy,lock]=useState(false),[message,warn]=useState(''),[active,select]=useState('hero')
  const [live,baseline]=useState(null),[doc,change]=useState(null),[rev,version]=useState(0)
  const dirty=doc!==live
- async function google(){
+ async function signIn(provider){
   lock(true);warn('')
   try{
    const encode=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
    const verifier=encode(crypto.getRandomValues(new Uint8Array(48)))
    const challenge=encode(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)))
    sessionStorage.setItem('studio.pkce',verifier)
-   const params=new URLSearchParams({provider:'google',redirect_to:location.origin+'/admin/',code_challenge:challenge,code_challenge_method:'s256',prompt:'select_account'})
+   const params=new URLSearchParams({provider,redirect_to:location.origin+'/admin/',code_challenge:challenge,code_challenge_method:'s256',...(provider==='google'?{prompt:'select_account'}:{scopes:'user:email'})})
    location.assign(origin+'/auth/v1/authorize?'+params)
   }catch{warn('Enable browser storage and try again.');lock(false)}
  }
@@ -61,7 +61,7 @@ export default function Studio(){
     .then(data=>enter(data.access_token)).catch(e=>{lock(false);warn(e.message)})
    return
   }
-  const t=h.get('access_token')||sessionStorage.getItem(session)
+  const t=sessionStorage.getItem(session)
   if(location.hash)history.replaceState(null,'',location.pathname)
   if(t)enter(t)
   else if(h.has('error_description'))warn(h.get('error_description'))
@@ -70,14 +70,6 @@ export default function Studio(){
   if(!dirty||!doc)return
   try{localStorage.setItem(draft,JSON.stringify({rev,doc}))}catch{warn('Storage full. This draft cannot be recovered after a refresh.')}
  },[doc,rev,dirty])
- async function login(e){
-  e.preventDefault();lock(true)
-  try{
-   if(email.trim().toLowerCase()!=='alanjosephv29@gmail.com')throw Error('Use the portfolio owner email.')
-   await request('/auth/v1/otp?redirect_to='+encodeURIComponent(location.origin+'/admin/'),{body:{email:email.trim().toLowerCase(),create_user:true}})
-   warn('Open the sign-in link in your email to continue.')
-  }catch(e){warn(e.message)}finally{lock(false)}
- }
  async function publish(){
   lock(true)
   try{
@@ -95,12 +87,11 @@ export default function Studio(){
   for(const s of d.resume.sections)for(const x of s.entries)if(x.project===id)x.project=''
   change(d);warn('Removed the item and its related links from this draft.')
  }
- if(!token)return <main className="studio gate"><form onSubmit={login}>
+ if(!token)return <main className="studio gate"><form onSubmit={e=>e.preventDefault()}>
  <span className="stamp">AJ　 /　 PORTFOLIO</span><h1>Studio</h1>
- <p>{ready?'Choose the Google account that owns this portfolio.':'Editing is offline until Supabase is connected.'}</p>
- <button type="button" className="primary" disabled={!ready||busy} onClick={google}>Continue with Google</button>
- <details style={{marginTop:20}}><summary style={{cursor:"pointer"}}>Use an email link instead</summary><label style={{marginTop:14}}>Email address<input required autoComplete="email" type="email" value={email} onChange={e=>mail(e.target.value)}/></label>
- <button className="primary" disabled={!ready||busy}>{busy?'Please wait…':'Send sign-in link　↗'}</button></details>
+ <p>{ready?'Sign in with the account you use to manage this portfolio.':'Editing is offline until Supabase is connected.'}</p>
+ <button type="button" className="primary" disabled={!ready||busy} onClick={()=>signIn('google')}>Continue with Google</button>
+ <button type="button" disabled={!ready||busy} onClick={()=>signIn('github')}>Continue with GitHub</button>
  <p role="status">{message}</p><a href="/">← Back to portfolio</a></form></main>
  return <main className="studio desk">
  <aside><span className="stamp">AJ　 /　 STUDIO</span><nav>{Object.entries(sections).map(([id,title])=><button disabled={busy} key={id} aria-current={active===id} onClick={()=>{select(id);window.scrollTo(0,0)}}>{title}</button>)}</nav>
